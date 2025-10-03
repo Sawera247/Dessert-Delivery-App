@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Birthstone&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.navbar {
+    background: linear-gradient(135deg, #add8e6, #ffc0cb) !important;
+    color: white;
+    font-family: "Inter", sans-serif;
+    font-size: 1.5rem;
+}
