@@ -1,42 +1,61 @@
 import * as React from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 import CardMedia from "@mui/material/CardMedia";
 import StarIcon from "@mui/icons-material/Star";
 import InfoIcon from "@mui/icons-material/Info";
 import { dishes } from "../data/dishes";
-import DishCards from "./Dessert";
+import { useCart } from "../context/CartContext";
+import "./Header.css";
 
 export default function ProductDetail() {
+  const { addToCart } = useCart();
   const { id } = useParams();
+  const navigate = useNavigate();
   const dish = dishes.find((d) => d.id === parseInt(id));
   const [description, setDescription] = useState("");
   const [showMore, setShowMore] = useState(false);
 
   useEffect(() => {
     if (dish?.name) {
-      fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${dish.name}`)
+      fetch(
+        `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(
+          dish.name
+        )}`
+      )
         .then((res) => res.json())
         .then((data) => {
           if (data.meals && data.meals.length > 0) {
             setDescription(data.meals[0].strInstructions);
           }
         })
-        .catch(() => {
-          setDescription("");
-        });
+        .catch(() => setDescription(""));
     }
   }, [dish]);
 
   if (!dish) return <Typography>Product not found</Typography>;
 
-  const randomPrice = Math.floor(Math.random() * (800 - 250 + 1)) + 250;
-
   return (
     <Box sx={{ mt: 12, px: 5 }}>
+      {/* Navbar-style Back Link */}
+      <Box sx={{ mb: 3 }}>
+        <Typography
+          onClick={() => navigate(-1)}
+          sx={{
+            cursor: "pointer",
+            color: "#ff4d6d",
+            fontWeight: 500,
+            display: "inline-flex",
+            alignItems: "center",
+            "&:hover": { textDecoration: "underline" },
+          }}
+        >
+          ← Back
+        </Typography>
+      </Box>
+
       <Box
         sx={{
           display: "flex",
@@ -51,33 +70,28 @@ export default function ProductDetail() {
           image={`/${dish.file}`}
           alt={dish.name}
           sx={{
-            width: 160,
-            height: 160,
-            borderRadius: "15px",
+            width: { xs: "100%", md: "30%" },
+            height: { xs: 170, md: 250 },
+            borderRadius: 2,
             objectFit: "contain",
-            boxShadow: "0 4px 15px rgba(0,0,0,0.15)",
+            boxShadow: 2,
             backgroundColor: "#fef6e4",
           }}
         />
 
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 700 }}>
-            {dish.name} - Special
+            {dish.name}
           </Typography>
-          
+
           <Typography variant="body2" sx={{ color: "gray", mb: 1 }}>
-            Deliciously fresh desserts made with premium ingredients, perfect for any sweet craving.
+            Deliciously fresh desserts made with premium ingredients, perfect
+            for any sweet craving.
           </Typography>
 
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-            Rs.{randomPrice}
+            Rs.{dish.price}
           </Typography>
-
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-            <Typography variant="body2">
-              Rs. 50 delivery • Min. order Rs. 250
-            </Typography>
-          </Box>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2 }}>
             <StarIcon fontSize="small" sx={{ color: "orange" }} />
@@ -105,20 +119,22 @@ export default function ProductDetail() {
             </Typography>
           )}
 
-          <Button
-            variant="contained"
-            color="primary"
-            sx={{ borderRadius: "20px", px: 3 }}
+          <Link
+            to={"/cart"}
+            className="buy-btn"
+            onClick={() =>
+              addToCart({
+                id: dish.id,
+                name: dish.name,
+                price: dish.price,
+                image: dish.file,
+              })
+            }
           >
-            Add to Cart
-          </Button>
+            Buy now
+          </Link>
         </Box>
       </Box>
-
-      <Typography>
-        More Desserts You May Like
-      </Typography>
-      <DishCards />
     </Box>
   );
 }

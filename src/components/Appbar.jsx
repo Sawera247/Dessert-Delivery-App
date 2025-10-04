@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -15,7 +16,12 @@ import Button from '@mui/material/Button';
 import './style.css';
 
 const drawerWidth = 240;
-const navItems = ['Home', 'About', 'Contact'];
+
+const navItems = [
+  { name: 'Home', path: '/dessert' },
+  { name: 'Cart', path: '/cart' },
+  { name: 'About', path: '/about' },
+];
 
 export default function DrawerAppBar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -36,9 +42,11 @@ export default function DrawerAppBar() {
       <Divider sx={{ width: '60%', mx: 'auto', my: 1 }} />
       <List>
         {navItems.map((item, index) => (
-          <React.Fragment key={item}>
+          <React.Fragment key={item.name}>
             <ListItem disablePadding>
               <ListItemButton
+                component={Link}
+                to={item.path}
                 sx={{
                   textAlign: 'center',
                   color: '#5C4033',
@@ -46,7 +54,7 @@ export default function DrawerAppBar() {
                   '&:hover': { background: 'transparent', color: '#fff' },
                 }}
               >
-                <ListItemText primary={item} />
+                <ListItemText primary={item.name} />
               </ListItemButton>
             </ListItem>
             {index < navItems.length - 1 && (
@@ -61,7 +69,7 @@ export default function DrawerAppBar() {
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
-      <AppBar component="nav" className="navbar" style={{padding:'5px'}} position="fixed" >
+      <AppBar component="nav" className="navbar" style={{ padding: '5px' }} position="fixed">
         <Toolbar>
           <IconButton
             color="inherit"
@@ -88,7 +96,9 @@ export default function DrawerAppBar() {
           <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
             {navItems.map((item) => (
               <Button
-                key={item}
+                key={item.name}
+                component={Link}
+                to={item.path}
                 sx={{
                   color: '#fff',
                   px: 3,
@@ -97,7 +107,7 @@ export default function DrawerAppBar() {
                   '&:hover': { background: 'transparent', color: '#5C4033' },
                 }}
               >
-                {item}
+                {item.name}
               </Button>
             ))}
           </Box>

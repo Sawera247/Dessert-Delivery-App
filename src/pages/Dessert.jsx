@@ -5,17 +5,53 @@ import Card from "@mui/material/Card";
 import CardMedia from "@mui/material/CardMedia";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
-import { Link } from "react-router-dom"; 
+import TextField from "@mui/material/TextField";
+import InputAdornment from "@mui/material/InputAdornment";
+import SearchIcon from "@mui/icons-material/Search";
+import { Link } from "react-router-dom";
 import { dishes } from "../data/dishes";
+import './Dessert.css'
 
 const colors = ["#fef6e4", "#ffe4ec", "#f5e0c3"];
 
 export default function DishCards() {
+  const [search, setSearch] = React.useState("");
+
+  const filteredDishes = dishes.filter((dish) =>
+    dish.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
-    <Box sx={{ flexGrow: 1, p: 3, mt: 10 }}>
+    <>
+    <Box className='searchbar' sx={{ textAlign: "center", mt: 14}}>
+      <TextField
+        className="input"
+        placeholder="Search any Dessert..."
+        value={search}
+        variant="standard" 
+        onChange={(e) => setSearch(e.target.value)}
+        InputProps={{
+          disableUnderline: true,
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon sx={{ color: "#5C4033" }} />
+            </InputAdornment>
+          ),
+        }}
+        sx={{
+          width: "90%",
+          background: 'transparent',
+          borderRadius: "30px",
+          "& .MuiOutlinedInput-root": {
+            borderRadius: "30px",
+          },
+        }}
+      />
+    </Box>
+    <Box sx={{ flexGrow: 1, p: 3, mt: 5 }}>
       <Grid container spacing={3} justifyContent={"center"}>
-        {dishes.map((dish, index) => (
-          <Grid key={dish.name} size={{ xs: 12, sm: 6, md: 4 }}>
+        {filteredDishes.map((dish, index) => (
+          <Grid item xs={12} sm={6} md={4} key={dish.id}>
             <Card
               sx={{
                 borderRadius: "20px",
@@ -80,5 +116,6 @@ export default function DishCards() {
         ))}
       </Grid>
     </Box>
+    </>
   );
 }

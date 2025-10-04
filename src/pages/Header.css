@@ -1,3 +1,5 @@
+/* Header page */
+
 .header-container {
   display: flex;
   align-items: center;
@@ -61,6 +63,31 @@
   border-radius: 20px;
 }
 
+/* ProductDetail page */
+
+.buy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  height: 40px;
+  width: 200px;
+  font-size: 1.2rem;
+  background: linear-gradient(90deg, #ff8c8c, #ff4d6d);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.buy-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(255, 77, 109, 0.6);
+}
+
 @media (max-width: 800px) {
 
   .header-image img{
@@ -70,4 +97,5 @@
   .start-btn {
     width: 100%;
   }
+
 }
